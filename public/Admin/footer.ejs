@@ -1,0 +1,30 @@
+<script src="./home.js"></script>
+<script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+
+<!-- Core plugin JavaScript-->
+<script src="vendor/jquery-easing/jquery.easing.min.js"></script>
+
+<!-- Custom scripts for all pages-->
+<script src="js/sb-admin-2.min.js"></script>
+
+<!-- Page level plugins -->
+<script src="vendor/chart.js/Chart.min.js"></script>
+
+<!-- Page level custom scripts -->
+<script src="js/demo/chart-area-demo.js"></script>
+<script src="js/demo/chart-pie-demo.js"></script>
+<script>
+    fetch('/api/authUser')
+    .then(res=>res.json())
+    .then(data=>{
+        document.getElementById('authName').innerText=`${data.userName}`;
+    })
+    fetch('/api/UserPhoto')
+        .then(res=>res.json())
+        .then(data=>{
+            if(!data)document.getElementById('profileImage').src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMwAAADACAMAAAB/Pny7AAAAM1BMVEW6urr////V1dW3t7f8/PzKysrk5OTr6+u+vr7z8/PS0tLe3t60tLT4+PjOzs7h4eHExMSxSu4UAAAFG0lEQVR4nO2ci5KjKhBAkYegoPL/X7uA14nJJBMUsDu5fba2Zmcq2fVsQ/NIA2MEQRAEQRAEQRAEQRAEQRAEQRAEgRTz8pvPQwjnnEikP0A/zzkMiwLGj3zpdaJf+OhN/OlnRciYGBMzL3qQsvtBykEvs4nxMZ/k44Tqp+ixc1m/kVOvhIN+vnxCUPgQAyFvDptV+uHAzcd0n6SyPv9dYHY/CTrQT/kWE3+NQ5fBMKYXQz/x36hePsbjGeFFvYJ+1r8RKSwZLulFITiIe45gy9T9ymEvZEImmBaG1kYYnROTPRprbITvj7p0Xe9R2gh/OC4pNhht1jaW1fdvxJcjbGnC9EdNNp8emU0Y++wZkxWLbaUzxpx8IjTxTdMI/fT3+KwpzCsGD/38e8yJpLynR9TMxHiq79+QI54cYIoaWew4A5bQGMfLXCLc4dARrrCRpeA4FA2tSmCQhCb8hxb2mJWBYVgOCFXDpesUAhfmCseYjR7D/lNpXt7AkJ2LB8wNDAOnsJVkugVehp1aXz5Dg7czUTZf3jOAL6CFmmSVdiblNIPL8FpdppMcXKZa/++khZZhSy2XkM6gXVil8T/SQ7t8lUzp6v9OBnqgOb5X/gqJQOabIvNVfUbUTM3Q48x3zQDGqZbMNEKvNYWqNmuewHcBvmoJUHNxBm1ScdqMYNLMxFxLBnxtFqm11QTtEXEFn2busdCJOVFrexbag6VizCr5TOMo3ayzcw4+Yv6Hmw6XZtwT3jyh6DEszs+6QpuuQ5GXE2G5WeiCYPTfEKpsV1NKDKlswxSONRZDIvuh7BMnDJ8z3TBpWXOyRKsblMBk44zg56uauDBYEjNLswDGzi4FpI0fmmMKDYs7aGdSmpTwu2XPiDaHmpqMxc04XZgwJ/bQFmQFmj8IZg/uO00WQ43JK44VBUhkxZmPqAOLG41pEvMbEUYcm3vkxIbRBXEjS6OFUG9Lz1OheVqN4UxlK8LEw0pB501sZFQJL8WayhJmm2TNenrpIyc9P7wcN855q4dnpwEHbb1DNBXLQgijeK+Hn2oUKadB91x9zqnGO+LBXzVzbhOczyoeEoZ+qgL2D//RIgRB/J9Yx3MRp4/Ge6XmcUyJeQmk5DyOs1Lem8e3oCTeKREk0l0Tcbj8NaWR69C58FH5dDMF9BO/xng1hlnMkLMECEo2GSFEOKb4ovcezzdr5O4gd7xTgyuG4+jMSrz9g81W5wTkaYjsnHoZtAdb72Tx/I8Zf4bPpLmHv8ElrMWcU6d2/x58ZK/CwgD2BpfQvrTMvc/gpUn6LfUMuiUgxLYZU3pOc/0SFtMwOrFBHNlXyiPtPgG0NeGP7l/mMFmAQq3YWeqrRK7vOsK0CMvKZK/dgXq/M1aC1FeWa8Qk1lImfsp5lYubq9VlvmKYL9pac2v1b7PQrHuG19QFpzpGee6z5TyX9FdfUeVoXKVaufc07zfG+dJ6rDxi1ZZv3NIEO3Hvz0mZTrcePStVl+Zhm6pUO5WdR9Oz2ycuMCuj5aVUztY5+puLlO2KnSueyMil3cmN9RTTZbFJ/1iz007XB6bdnVQVj5fl0yo0NY9k5tOohKve6bIjDG0KbK4dMDcaDZyXzmRuNJnTnL2OsZQmnSYkZhCZJskZpv83ygC1Tv0dRc4NZEYYl65rUchZ5X65M/AWMlDNjGTeycC4NGpmJEMyJEMyJEMyJEMyJEMyJEMyJEMyJEMyJEMyJEMyJEMyJEMyJEMy9/wDN8ZJeVUuU8gAAAAASUVORK5CYII=";
+            else
+            document.getElementById('Image').src=`/${data.filepath}`;
+        })
+</script>
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>

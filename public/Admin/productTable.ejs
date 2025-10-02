@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Table</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link
+        href="https://fonts.googleapis.com/css?family=Nunito:200,200i,300,300i,400,400i,600,600i,700,700i,800,800i,900,900i"
+        rel="stylesheet">
+        <style>
+            #control-button i{
+                width: 50px;
+                cursor: pointer;
+
+            }
+            #control-button{
+                display: flex;
+            }
+        </style>
+</head>
+<body  id="page-top">
+    <div class="wapper">
+    <%- include('header') -%>
+    <form action="/productCreatePage">
+        <input type="submit" class="btn btn-info" value="Create" style="float: right;margin-right:10%;">
+    </form>
+    <table class="table">
+        <thead>
+          <tr>
+            <th scope="col">Product ID</th>
+            <th scope="col">Product Name</th>
+            <th scope="col">Category</th>
+            <th scope="col">Price</th>
+            <th scope="col">Created-time</th>
+            <th scope="col">Product Image</th>
+            <th scope="col"></th>
+          </tr>
+        </thead>
+        <tbody id="productdata">
+          
+        </tbody>
+      </table>
+</div>
+    <%- include('footer') -%>
+    <script>
+      //  document.getElementById('control-button').innerHTML=``
+        fetch('/api/products')
+        .then(res=>res.json())
+        .then(result=>{
+            var categoryName=""
+            
+            result.forEach(data=>{
+                fetch('/api/categories')
+                .then(res=>res.json())
+                .then(category=>{
+                    category.forEach(categories=>{
+                        if(categories.id==data.cathegoryID){
+                           categoryName=categories.categoryName;
+                        }
+                    })
+                    document.getElementById('productdata').innerHTML+=`
+                    <tr>
+                        <td>${data.productID}</td><td>${data.productName}</td>
+                        <td>${categoryName}</td><td>${data.Price}</td>
+                        <td>${data.created_at}</td><td><img style='width:50px;height:50px' src='/${data.productImage}'</td>
+                        <td id='control-button'>
+                            <form action="/editProduct" method="GET">
+                                <input type="hidden" name="productId" value="${data.productID}">
+                                <button type="submit" style="width:auto;height:auto;border:none;">
+                                    <i class="fas fa-edit"></i>
+                                </button>
+                            </form>
+                            <form action="/deleteProduct">
+                                <input type="hidden" name="productId" value="${data.productID}">
+                                <button type="submit" style="width:auto;height:auto;border:none;">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </form>
+                        </td>
+                    </tr>`
+                      
+                    
+                })
+               
+            })
+
+           
+        })
+        
+       
+    </script>
+</body>
+</html>

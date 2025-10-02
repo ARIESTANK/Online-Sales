@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link
+        href="https://fonts.googleapis.com/css?family=Nunito:200,200i,300,300i,400,400i,600,600i,700,700i,800,800i,900,900i"
+        rel="stylesheet">
+        <style>
+            .profileBorder{
+                width: 100%;
+                height: 100%;
+                display: flex;
+                margin-left: 5%;
+            }
+            .profileImage img{
+                width: 200px;
+                height: 200px;
+                border-radius: 100px;
+                margin-top: 15%;
+            }
+            .profileImage{
+                display: flex;
+                flex-direction: column;
+                
+            }
+            .profileImage input{
+                margin-top: 10%;
+            }
+            .table tbody tr td{
+                width :300px;
+            }
+        </style>
+</head>
+<body id="page-top">
+    <div class="wrapper">
+    <%- include('./header') -%>
+        <div class="profileBorder">
+            <form action="/imageSave" method="post" enctype="multipart/form-data">
+        <div class="profileImage">
+            
+            <img id="profileImage" src="">
+            
+            <input type="file" id="fileinput" name="photo" accept="*/*" required>
+            <button type="submit" id="imageChange" class="btn btn-info" style="width: 100px;height: 40px;margin-top:5%;">Submit</button>
+       
+        </div>
+    </form>
+        <div class="userdatas">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th scope=""></th>
+                        <th scope=""></th>
+                    </tr>
+                    
+                </thead>
+                <tbody id="userdatas">
+                    <tr>
+                        <td>ID</td>
+                        <td id="userID"></td>
+                    </tr>
+                    <tr>
+                        <td>Name</td>
+                        <td id="userName"></td>
+                    </tr>
+                    <tr>
+                        <td>Email</td>
+                        <td id="userEmail"></td>
+                    </tr>
+                    <tr>
+                        <td>Password</td>
+                        <td id="userPassword"></td>
+                    </tr>
+                    
+                    
+                </tbody>
+            </table>
+            <div class="changeData">
+                <form action="/changeData" method="post">
+                <button class="btn btn-primary" type="submit">Change Data</button>
+                </form>
+            </div>
+        </div>
+        
+        </div>
+
+        
+    </div>
+
+
+
+
+    <%- include('./footer') -%>
+    <script>
+        fetch('/api/authUser')
+    .then(res=>res.json())
+    .then(data=>{
+        document.getElementById('userID').textContent=data.userID;
+        document.getElementById('userName').textContent=data.userName;
+        document.getElementById('userEmail').textContent=data.userEmail;
+        document.getElementById('userPassword').textContent=data.userPassword;
+    })
+  
+   
+        fetch('/api/UserPhoto')
+        .then(res=>res.json())
+        .then(data=>{
+            if(!data)document.getElementById('profileImage').src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMwAAADACAMAAAB/Pny7AAAAM1BMVEW6urr////V1dW3t7f8/PzKysrk5OTr6+u+vr7z8/PS0tLe3t60tLT4+PjOzs7h4eHExMSxSu4UAAAFG0lEQVR4nO2ci5KjKhBAkYegoPL/X7uA14nJJBMUsDu5fba2Zmcq2fVsQ/NIA2MEQRAEQRAEQRAEQRAEQRAEQRAEgRTz8pvPQwjnnEikP0A/zzkMiwLGj3zpdaJf+OhN/OlnRciYGBMzL3qQsvtBykEvs4nxMZ/k44Tqp+ixc1m/kVOvhIN+vnxCUPgQAyFvDptV+uHAzcd0n6SyPv9dYHY/CTrQT/kWE3+NQ5fBMKYXQz/x36hePsbjGeFFvYJ+1r8RKSwZLulFITiIe45gy9T9ymEvZEImmBaG1kYYnROTPRprbITvj7p0Xe9R2gh/OC4pNhht1jaW1fdvxJcjbGnC9EdNNp8emU0Y++wZkxWLbaUzxpx8IjTxTdMI/fT3+KwpzCsGD/38e8yJpLynR9TMxHiq79+QI54cYIoaWew4A5bQGMfLXCLc4dARrrCRpeA4FA2tSmCQhCb8hxb2mJWBYVgOCFXDpesUAhfmCseYjR7D/lNpXt7AkJ2LB8wNDAOnsJVkugVehp1aXz5Dg7czUTZf3jOAL6CFmmSVdiblNIPL8FpdppMcXKZa/++khZZhSy2XkM6gXVil8T/SQ7t8lUzp6v9OBnqgOb5X/gqJQOabIvNVfUbUTM3Q48x3zQDGqZbMNEKvNYWqNmuewHcBvmoJUHNxBm1ScdqMYNLMxFxLBnxtFqm11QTtEXEFn2busdCJOVFrexbag6VizCr5TOMo3ayzcw4+Yv6Hmw6XZtwT3jyh6DEszs+6QpuuQ5GXE2G5WeiCYPTfEKpsV1NKDKlswxSONRZDIvuh7BMnDJ8z3TBpWXOyRKsblMBk44zg56uauDBYEjNLswDGzi4FpI0fmmMKDYs7aGdSmpTwu2XPiDaHmpqMxc04XZgwJ/bQFmQFmj8IZg/uO00WQ43JK44VBUhkxZmPqAOLG41pEvMbEUYcm3vkxIbRBXEjS6OFUG9Lz1OheVqN4UxlK8LEw0pB501sZFQJL8WayhJmm2TNenrpIyc9P7wcN855q4dnpwEHbb1DNBXLQgijeK+Hn2oUKadB91x9zqnGO+LBXzVzbhOczyoeEoZ+qgL2D//RIgRB/J9Yx3MRp4/Ge6XmcUyJeQmk5DyOs1Lem8e3oCTeKREk0l0Tcbj8NaWR69C58FH5dDMF9BO/xng1hlnMkLMECEo2GSFEOKb4ovcezzdr5O4gd7xTgyuG4+jMSrz9g81W5wTkaYjsnHoZtAdb72Tx/I8Zf4bPpLmHv8ElrMWcU6d2/x58ZK/CwgD2BpfQvrTMvc/gpUn6LfUMuiUgxLYZU3pOc/0SFtMwOrFBHNlXyiPtPgG0NeGP7l/mMFmAQq3YWeqrRK7vOsK0CMvKZK/dgXq/M1aC1FeWa8Qk1lImfsp5lYubq9VlvmKYL9pac2v1b7PQrHuG19QFpzpGee6z5TyX9FdfUeVoXKVaufc07zfG+dJ6rDxi1ZZv3NIEO3Hvz0mZTrcePStVl+Zhm6pUO5WdR9Oz2ycuMCuj5aVUztY5+puLlO2KnSueyMil3cmN9RTTZbFJ/1iz007XB6bdnVQVj5fl0yo0NY9k5tOohKve6bIjDG0KbK4dMDcaDZyXzmRuNJnTnL2OsZQmnSYkZhCZJskZpv83ygC1Tv0dRc4NZEYYl65rUchZ5X65M/AWMlDNjGTeycC4NGpmJEMyJEMyJEMyJEMyJEMyJEMyJEMyJEMyJEMyJEMyJEMyJEMyJEMy9/wDN8ZJeVUuU8gAAAAASUVORK5CYII=";
+            else
+            document.getElementById('profileImage').src=`/${data.filepath}`;
+        })
+   
+    
+    
+    function handleFileInputChange(event) {
+        const file = event.target.files[0]; // Get the selected file
+    
+        if (file) {
+            const reader = new FileReader();
+    
+            reader.onload = function(e) {
+                const imageSrc = e.target.result;
+    
+                // Display the image
+                const imageDisplay = document.getElementById('profileImage');
+                imageDisplay.src = imageSrc;
+                imageDisplay.style.display = 'block';
+
+            };
+    
+            reader.readAsDataURL(file); // Read the file as a data URL
+        }
+    }
+
+    const fileInput = document.getElementById('fileinput');
+ 
+    fileInput.addEventListener('change', handleFileInputChange);
+       
+    </script>
+</body>
+</html>
